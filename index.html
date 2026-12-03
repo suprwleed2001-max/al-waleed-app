@@ -6,23 +6,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
 <title>سوبر ماركت الوليد</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#181818;border-bottom:1px solid #b99542}
-h1{color:#d9b45b;font-size:23px;margin:0 0 8px}
-header p{color:#aaa;margin:0;font-size:13px}
-main{padding:16px;max-width:700px;margin:auto}
-h2{color:#d9b45b;font-size:18px;margin:22px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#1c1c1c;border:1px solid #393126;border-radius:12px;padding:16px}
-.card small{color:#aaa}
-.value{font-size:23px;color:#d9b45b;margin-top:10px}
-button{background:#242424;color:#fff;border:1px solid #b99542;border-radius:10px;padding:16px 10px;font-size:15px;width:100%;min-height:58px}
-button:active{background:#514222}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root{--gold:#d9b45b;--panel:#1c1c1c}
+header{padding:22px 17px;background:#181818;border-bottom:1px solid #80652f}
+h1{color:var(--gold);font-size:23px;margin:0 0 7px}
+header p{color:#aaa;font-size:13px;margin:0}
+main{max-width:650px;margin:auto;padding:18px}
+#login{max-width:420px;margin:45px auto;background:var(--panel);padding:25px;border:1px solid #80652f;border-radius:17px}
+.logo{text-align:center;font-size:48px;margin-bottom:12px}
+h2{color:var(--gold);font-size:19px;margin:10px 0 18px}
+label{display:block;color:#ccc;margin:15px 0 7px;font-size:14px}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #51452e;background:#101010;color:white;font-size:16px}
+button{cursor:pointer}
+.goldbtn{width:100%;padding:15px;background:var(--gold);color:#17130a;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:20px}
+#message{color:var(--gold);font-size:13px;text-align:center;margin-top:15px;line-height:1.6}
+.hidden{display:none!important}
+.section-title{color:var(--gold);font-size:18px;margin:24px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid #393126;border-radius:13px;padding:17px 10px;text-align:center;min-height:112px;color:white}
+.card .ico{font-size:28px;display:block;margin-bottom:10px}
+.card span:last-child{font-size:14px}
+.card:active{background:#30291c}
+.balance{background:var(--panel);border:1px solid #393126;border-radius:12px;padding:15px;margin-bottom:10px}
+.balance small{color:#aaa}
+.balance strong{display:block;color:var(--gold);font-size:21px;margin-top:8px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logout{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 13px;border-radius:8px}
+#notice{color:var(--gold);text-align:center;font-size:13px;margin-top:18px}
 footer{text-align:center;color:#888;font-size:12px;padding:28px 10px}
-#notice{color:#d9b45b;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -30,44 +44,112 @@ footer{text-align:center;color:#888;font-size:12px;padding:28px 10px}
 <h1>سوبر ماركت الوليد</h1>
 <p>الكرك _ المزار الجنوبي</p>
 </header>
+
 <main>
+<section id="login">
+<div class="logo">🏪</div>
+<h2 style="text-align:center">تسجيل الدخول</h2>
+<label for="username">اسم المستخدم</label>
+<input id="username" autocomplete="username" placeholder="moath أو hammam">
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+<button class="goldbtn" id="loginBtn" onclick="login()">دخول إلى التطبيق</button>
+<div id="message"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="toprow">
 <h2>لوحة التحكم</h2>
+<button class="logout" onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<div class="balance"><small>صندوق البقالة</small><strong>— د.أ</strong></div>
+<div class="balance"><small>صندوق التبغ</small><strong>— د.أ</strong></div>
+<div class="balance"><small>المصروفات</small><strong>— د.أ</strong></div>
+
+<div class="section-title">البقالة</div>
 <div class="grid">
-<div class="card"><small>صندوق البقالة</small><div class="value">— د.أ</div></div>
-<div class="card"><small>صندوق التبغ</small><div class="value">— د.أ</div></div>
-<div class="card"><small>المصروفات</small><div class="value">— د.أ</div></div>
-<div class="card"><small>ديون الزبائن</small><div class="value">— د.أ</div></div>
+<button class="card" onclick="coming('المبيعات')"><span class="ico">🧾</span><span>المبيعات</span></button>
+<button class="card" onclick="coming('ديون الزبائن')"><span class="ico">👥</span><span>ديون الزبائن</span></button>
+<button class="card" onclick="coming('المصروفات')"><span class="ico">💸</span><span>المصروفات</span></button>
+<button class="card" onclick="coming('الجمعية')"><span class="ico">🤝</span><span>الجمعية</span></button>
 </div>
 
-<h2>البقالة</h2>
-<div class="actions">
-<button onclick="show('تسجيل المبيعات')">تسجيل المبيعات</button>
-<button onclick="show('ديون الزبائن')">ديون الزبائن</button>
-<button onclick="show('تسجيل مصروف')">المصروفات</button>
-<button onclick="show('الجمعية')">الجمعية</button>
+<div class="section-title">قسم التبغ</div>
+<div class="grid">
+<button class="card" onclick="coming('فواتير الشراء')"><span class="ico">📥</span><span>فواتير الشراء</span></button>
+<button class="card" onclick="coming('فواتير البيع')"><span class="ico">🛒</span><span>فواتير البيع</span></button>
+<button class="card" onclick="coming('مخزون التبغ')"><span class="ico">📦</span><span>المخزون</span></button>
+<button class="card" onclick="coming('زبائن التبغ')"><span class="ico">👤</span><span>زبائن التبغ</span></button>
 </div>
 
-<h2>قسم التبغ</h2>
-<div class="actions">
-<button onclick="show('فواتير شراء التبغ')">فواتير الشراء</button>
-<button onclick="show('فواتير بيع التبغ')">فواتير البيع</button>
-<button onclick="show('مخزون التبغ')">المخزون</button>
-<button onclick="show('زبائن التبغ')">زبائن التبغ</button>
+<div class="section-title">الإدارة والتقارير</div>
+<div class="grid">
+<button class="card" onclick="coming('التقارير')"><span class="ico">📊</span><span>التقارير</span></button>
+<button class="card" onclick="coming('النسخ الاحتياطي')"><span class="ico">🔐</span><span>النسخ الاحتياطي</span></button>
 </div>
-
-<h2>الإدارة والتقارير</h2>
-<div class="actions">
-<button onclick="show('التقارير اليومية والشهرية')">التقارير</button>
-<button onclick="show('النسخ الاحتياطي')">النسخ الاحتياطي</button>
-</div>
-<div id="notice">واجهة التطبيق قيد التجهيز</div>
+<div id="notice">مرحبًا بك في سوبر ماركت الوليد</div>
+</section>
 </main>
+
 <footer>تم بناء التطبيق بواسطة معاذ الضمور — جميع الحقوق محفوظة</footer>
+
 <script>
-function show(section){
-document.getElementById('notice').textContent=
-section+' — سيتم تفعيل هذا القسم بعد ربط قاعدة البيانات';
+const SUPABASE_URL = "https://uunwkyohgrusptektsev.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kvmV-7QKV5HO4TXyMVy3tw_z0GC5O5U";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function showDashboard(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
 }
+function showLogin(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+}
+async function login(){
+ const username=document.getElementById("username").value.trim().toLowerCase();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const btn=document.getElementById("loginBtn");
+
+ if(username!=="moath" && username!=="hammam"){
+  message.textContent="اسم المستخدم غير صحيح";
+  return;
+ }
+ if(!password){
+  message.textContent="أدخل كلمة المرور";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="جارٍ تسجيل الدخول...";
+ message.textContent="";
+
+ const email="suprwleed2001+"+username+"@gmail.com";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ btn.disabled=false;
+ btn.textContent="دخول إلى التطبيق";
+
+ if(error){
+  message.textContent="تعذر الدخول. تأكد من كلمة المرور واتصال الإنترنت.";
+  return;
+ }
+ document.getElementById("password").value="";
+ showDashboard();
+}
+async function logout(){
+ await db.auth.signOut();
+ showLogin();
+}
+function coming(name){
+ document.getElementById("notice").textContent=
+ name+" — هذا القسم لم يتم تفعيله بعد";
+}
+db.auth.getSession().then(({data})=>{
+ if(data.session) showDashboard();
+});
 </script>
 </body>
 </html>
