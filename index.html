@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>سوبر ماركت الوليد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#181818;border-bottom:1px solid #b99542}
+h1{color:#d9b45b;font-size:23px;margin:0 0 8px}
+header p{color:#aaa;margin:0;font-size:13px}
+main{padding:16px;max-width:700px;margin:auto}
+h2{color:#d9b45b;font-size:18px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#1c1c1c;border:1px solid #393126;border-radius:12px;padding:16px}
+.card small{color:#aaa}
+.value{font-size:23px;color:#d9b45b;margin-top:10px}
+button{background:#242424;color:#fff;border:1px solid #b99542;border-radius:10px;padding:16px 10px;font-size:15px;width:100%;min-height:58px}
+button:active{background:#514222}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;color:#888;font-size:12px;padding:28px 10px}
+#notice{color:#d9b45b;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+<h1>سوبر ماركت الوليد</h1>
+<p>الكرك _ المزار الجنوبي</p>
+</header>
+<main>
+<h2>لوحة التحكم</h2>
+<div class="grid">
+<div class="card"><small>صندوق البقالة</small><div class="value">— د.أ</div></div>
+<div class="card"><small>صندوق التبغ</small><div class="value">— د.أ</div></div>
+<div class="card"><small>المصروفات</small><div class="value">— د.أ</div></div>
+<div class="card"><small>ديون الزبائن</small><div class="value">— د.أ</div></div>
+</div>
+
+<h2>البقالة</h2>
+<div class="actions">
+<button onclick="show('تسجيل المبيعات')">تسجيل المبيعات</button>
+<button onclick="show('ديون الزبائن')">ديون الزبائن</button>
+<button onclick="show('تسجيل مصروف')">المصروفات</button>
+<button onclick="show('الجمعية')">الجمعية</button>
+</div>
+
+<h2>قسم التبغ</h2>
+<div class="actions">
+<button onclick="show('فواتير شراء التبغ')">فواتير الشراء</button>
+<button onclick="show('فواتير بيع التبغ')">فواتير البيع</button>
+<button onclick="show('مخزون التبغ')">المخزون</button>
+<button onclick="show('زبائن التبغ')">زبائن التبغ</button>
+</div>
+
+<h2>الإدارة والتقارير</h2>
+<div class="actions">
+<button onclick="show('التقارير اليومية والشهرية')">التقارير</button>
+<button onclick="show('النسخ الاحتياطي')">النسخ الاحتياطي</button>
+</div>
+<div id="notice">واجهة التطبيق قيد التجهيز</div>
+</main>
+<footer>تم بناء التطبيق بواسطة معاذ الضمور — جميع الحقوق محفوظة</footer>
+<script>
+function show(section){
+document.getElementById('notice').textContent=
+section+' — سيتم تفعيل هذا القسم بعد ربط قاعدة البيانات';
+}
+</script>
+</body>
+</html>
